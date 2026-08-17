@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Date Night Dice</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Georgia, "Times New Roman", serif;
+      background: #f7f1ea;
+      color: #2d2926;
+      display: flex;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 3rem;
+      letter-spacing: 2px;
+      margin: 10px 0 5px;
+      font-weight: 500;
+    }
+
+    .subtitle {
+      font-family: Arial, sans-serif;
+      color: #776e67;
+      margin-bottom: 35px;
+    }
+
+    .dice-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+      margin-bottom: 35px;
+    }
+
+    .die-card {
+      background: #fffdf9;
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 8px 25px rgba(60, 45, 35, 0.12);
+      border: 1px solid #e7ded5;
+    }
+
+    .die-icon {
+      font-size: 2rem;
+      margin-bottom: 5px;
+    }
+
+    .die-title {
+      font-family: Arial, sans-serif;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      color: #8b7d72;
+      margin-bottom: 12px;
+    }
+
+    .result {
+      min-height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.55rem;
+      font-weight: bold;
+      padding: 10px;
+      transition: transform 0.2s;
+    }
+
+    .rolling {
+      animation: shake 0.12s infinite;
+    }
+
+    @keyframes shake {
+      0%   { transform: rotate(-4deg) scale(1.02); }
+      50%  { transform: rotate(4deg) scale(1.05); }
+      100% { transform: rotate(-4deg) scale(1.02); }
+    }
+
+    .roll-small {
+      border: none;
+      background: #2d2926;
+      color: white;
+      padding: 9px 18px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-family: Arial, sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: 0.2s;
+    }
+
+    .roll-small:hover {
+      transform: translateY(-2px);
+      opacity: 0.85;
+    }
+
+    .main-button {
+      border: none;
+      background: #2d2926;
+      color: white;
+      padding: 17px 40px;
+      border-radius: 35px;
+      cursor: pointer;
+      font-size: 1rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-family: Arial, sans-serif;
+      box-shadow: 0 6px 15px rgba(45, 41, 38, 0.2);
+      transition: 0.2s;
+    }
+
+    .main-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 9px 20px rgba(45, 41, 38, 0.25);
+    }
+
+    .main-button:active {
+      transform: translateY(0);
+    }
+
+    .date-summary {
+      margin: 35px auto 0;
+      background: #2d2926;
+      color: white;
+      border-radius: 18px;
+      padding: 25px;
+      max-width: 750px;
+      display: none;
+    }
+
+    .date-summary h2 {
+      margin-top: 0;
+      font-weight: normal;
+      letter-spacing: 1px;
+    }
+
+    .summary-text {
+      font-size: 1.15rem;
+      line-height: 1.7;
+    }
+
+    .heart {
+      margin: 0 5px;
+    }
+
+    @media (max-width: 800px) {
+      .dice-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      h1 {
+        font-size: 2.3rem;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .dice-grid {
+        grid-template-columns: 1fr;
+      }
+
+      body {
+        padding: 25px 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>Date Night Dice</h1>
+  <div class="subtitle">
+    Roll the dice and let fate plan your night.
+  </div>
+
+  <div class="dice-grid">
+
+    <!-- FOOD -->
+    <div class="die-card">
+      <div class="die-icon">🍜</div>
+      <div class="die-title">What to Eat</div>
+
+      <div class="result" id="food">
+        Roll me
+      </div>
+
+      <button class="roll-small" onclick="rollDie('food')">
+        Roll
+      </button>
+    </div>
+
+
+    <!-- ACTIVITY -->
+    <div class="die-card">
+      <div class="die-icon">🎟️</div>
+      <div class="die-title">What to Do</div>
+
+      <div class="result" id="activity">
+        Roll me
+      </div>
+
+      <button class="roll-small" onclick="rollDie('activity')">
+        Roll
+      </button>
+    </div>
+
+
+    <!-- VIBE -->
+    <div class="die-card">
+      <div class="die-icon">💕</div>
+      <div class="die-title">Date Vibe</div>
+
+      <div class="result" id="vibe">
+        Roll me
+      </div>
+
+      <button class="roll-small" onclick="rollDie('vibe')">
+        Roll
+      </button>
+    </div>
+
+
+    <!-- AFTER -->
+    <div class="die-card">
+      <div class="die-icon">🌙</div>
+      <div class="die-title">After That</div>
+
+      <div class="result" id="after">
+        Roll me
+      </div>
+
+      <button class="roll-small" onclick="rollDie('after')">
+        Roll
+      </button>
+    </div>
+
+
+    <!-- SEXY -->
+    <div class="die-card">
+      <div class="die-icon">🔥</div>
+      <div class="die-title">Sexy Time</div>
+
+      <div class="result" id="sexy">
+        Roll me
+      </div>
+
+      <button class="roll-small" onclick="rollDie('sexy')">
+        Roll
+      </button>
+    </div>
+
+
+    <!-- WILDCARD -->
+    <div class="die-card">
+      <div class="die-icon">🎲</div>
+      <div class="die-title">Wildcard</div>
+
+      <div class="result" id="wildcard">
+        Roll me
+      </div>
+
+      <button class="roll-small" onclick="rollDie('wildcard')">
+        Roll
+      </button>
+    </div>
+
+  </div>
+
+
+  <button class="main-button" onclick="rollAll()">
+    🎲 Roll Our Date
+  </button>
+
+
+  <div class="date-summary" id="summary">
+
+    <h2>Tonight's Date <span class="heart">♥</span></h2>
+
+    <div class="summary-text" id="summaryText"></div>
+
+  </div>
+
+</div>
+
+
+<script>
+
+const options = {
+
+  food: [
+    "Mexican",
+    "Italian",
+    "Japanese",
+    "Korean",
+    "Thai",
+    "Filipino",
+    "Chinese",
+    "Indian",
+    "Mediterranean",
+    "American",
+    "Pizza",
+    "Seafood",
+    "Tacos",
+    "Ramen",
+    "Sushi",
+    "Brunch",
+    "Dessert-first",
+    "Street food",
+    "Food hall",
+    "Cook together",
+    "Try somewhere new",
+    "Cheap eats",
+    "Fancy dinner",
+    "Order something neither of you has tried",
+    "Random restaurant"
+  ],
+
+  activity: [
+    "Watch a movie",
+    "Go for a walk",
+    "Get coffee",
+    "Get dessert",
+    "Visit a museum",
+    "Go to a bookstore",
+    "Arcade",
+    "Bowling",
+    "Mini golf",
+    "Karaoke",
+    "Have a picnic",
+    "Cook together",
+    "Bake together",
+    "Go thrifting",
+    "Explore a neighborhood",
+    "Take photos together",
+    "Do a puzzle",
+    "Play board games",
+    "Play video games",
+    "Comedy show",
+    "Live music",
+    "Take a class",
+    "Go to a market",
+    "Go to a park",
+    "Stay home & get cozy",
+    "Wildcard"
+  ],
+
+  vibe: [
+    "Cozy",
+    "Romantic",
+    "Adventurous",
+    "Silly",
+    "Competitive",
+    "Fancy",
+    "Nostalgic",
+    "Spontaneous",
+    "Low-key",
+    "Outdoorsy",
+    "Creative",
+    "Foodie",
+    "Tourist mode",
+    "Stay-in",
+    "Dress up",
+    "Surprise me"
+  ],
+
+  after: [
+    "Give each other a massage",
+    "Watch another movie",
+    "Get dessert",
+    "Take a nighttime walk",
+    "Make drinks or mocktails",
+    "Play a game",
+    "Talk for an hour",
+    "Take a bath together",
+    "Listen to music",
+    "Make a late-night snack",
+    "Look through old photos",
+    "Play a couples question game",
+    "Cuddle",
+    "Make out",
+    "Give each other compliments",
+    "Read together",
+    "Each person plans a surprise",
+    "Stay up as late as you want",
+    "Go to bed early 😂"
+  ],
+
+  sexy: [
+    "Massage",
+    "Make out",
+    "Shower together",
+    "Take turns giving compliments",
+    "Slow dance",
+    "Make out somewhere unexpected",
+    "Give each other a challenge",
+    "Pick a fantasy or theme",
+    "Try something new",
+    "Make a sensual playlist",
+    "Take turns being in charge",
+    "Take turns being spoiled",
+    "Surprise each other",
+    "Stay in bed",
+    "Wildcard"
+  ],
+
+  wildcard: [
+    "One person gets $20 to plan the next 30 minutes",
+    "Go somewhere you've never been",
+    "Pick a random subway stop and explore",
+    "Recreate your first date",
+    "Dress each other",
+    "Each person gets a secret mission",
+    "No phones for the rest of the date",
+    "Take 10 photos together",
+    "Ask each other 5 questions you've never asked",
+    "Switch who leads",
+    "Order something neither of you recognizes",
+    "Roll again",
+    "You have 10 minutes to leave the house",
+    "The date can't cost more than $20",
+    "Improvise the entire date"
+  ]
+
+};
+
+
+let currentResults = {};
+
+
+function randomChoice(array) {
+  return array[Math.floor(Math.random() * array.length)];
+}
+
+
+function rollDie(type) {
+
+  const element = document.getElementById(type);
+
+  element.classList.add("rolling");
+
+  let counter = 0;
+
+  const animation = setInterval(() => {
+
+    element.textContent = randomChoice(options[type]);
+
+    counter++;
+
+    if (counter >= 10) {
+
+      clearInterval(animation);
+
+      const finalResult = randomChoice(options[type]);
+
+      element.textContent = finalResult;
+
+      element.classList.remove("rolling");
+
+      currentResults[type] = finalResult;
+
+    }
+
+  }, 80);
+}
+
+
+function rollAll() {
+
+  const types = [
+    "food",
+    "activity",
+    "vibe",
+    "after",
+    "sexy",
+    "wildcard"
+  ];
+
+  types.forEach((type, index) => {
+
+    setTimeout(() => {
+      rollDie(type);
+    }, index * 150);
+
+  });
+
+  setTimeout(() => {
+    showSummary();
+  }, 1300);
+}
+
+
+function showSummary() {
+
+  const summary = document.getElementById("summary");
+  const text = document.getElementById("summaryText");
+
+  summary.style.display = "block";
+
+  text.innerHTML = `
+    <strong>${currentResults.vibe || "?"}</strong> date<br><br>
+
+    🍜 <strong>Eat:</strong>
+    ${currentResults.food || "?"}<br>
+
+    🎟️ <strong>Do:</strong>
+    ${currentResults.activity || "?"}<br>
+
+    🌙 <strong>After:</strong>
+    ${currentResults.after || "?"}<br>
+
+    🔥 <strong>Sexy time:</strong>
+    ${currentResults.sexy || "?"}<br>
+
+    🎲 <strong>Wildcard:</strong>
+    ${currentResults.wildcard || "?"}
+  `;
+
+  summary.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+}
+
+</script>
+
+</body>
+</html>
